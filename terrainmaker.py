@@ -2,11 +2,13 @@
 import sys
 import os
 import getopt
+import logging
 
 from pyterrainmaker.TileScheme import TileScheme
 
 try:
     from osgeo import gdal
+
 except:
     print('gdal module is not found.')
     sys.exit(1)
@@ -61,6 +63,19 @@ def main(argv):
         print_usage()
         sys.exit(2)
 
+
+    logger = logging.getLogger()
+    logger.setLevel(logging.INFO)  # Set the global logging level
+
+    console_handler = logging.StreamHandler()
+
+    # Add a datetime stamp for each message
+    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+    console_handler.setFormatter(formatter)
+
+    logger.addHandler(console_handler)
+
+    
     out_loc = '.'
     storage_mode = 'single'
     terrain_format = 'heightmap'

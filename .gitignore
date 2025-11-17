@@ -108,3 +108,9 @@ venv.bak/
 .idea/
 .vscode/
 tmp/
+
+
+# Ignore test files
+source/
+terrain/
+intermediate/
